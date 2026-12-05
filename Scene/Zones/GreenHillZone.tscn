@@ -1,0 +1,58 @@
+[gd_scene format=4 uid="uid://ne4kagqk2m3p"]
+
+[ext_resource type="Script" path="res://Scripts/Level/Level.gd" id="1"]
+[ext_resource type="AudioStream" path="res://Audio/Soundtrack/EmeraldHilll.ogg" id="2"]
+[ext_resource type="PackedScene" path="res://Entities/Misc/HUD.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://Graphics/Backgrounds/WorldsBackground.png" id="4"]
+[ext_resource type="PackedScene" path="res://Entities/MainObjects/Player.tscn" id="5"]
+[ext_resource type="TileSet" path="res://Tileset/Worlds/WorldsTileMap.tres" id="6"]
+[ext_resource type="PackedScene" path="res://Entities/MainObjects/GoalPost.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Entities/Items/Ring.tscn" id="8"]
+
+[node name="GreenHillZone" type="Node2D"]
+script = ExtResource("1")
+music = ExtResource("2")
+nextZone = "res://Scene/Zones/BaseZone.tscn"
+defaultLeftBoundry = 0
+defaultTopBoundry = 0
+defaultRightBoundry = 6400
+defaultBottomBoundry = 2048
+
+[node name="HUD" parent="." instance=ExtResource("3")]
+zoneName = "Green"
+zone = "Hill"
+act = 1
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(512, 512)
+
+[node name="TextureRect" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture = ExtResource("4")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 512)
+
+[node name="Player" parent="." instance=ExtResource("5")]
+position = Vector2(83, 748)
+
+[node name="Level_Layout" type="Node" parent="."]
+
+[node name="Default" type="TileMapLayer" parent="Level_Layout"]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAuAC8AAAAIAA4AAAAvAC8AAAAJAA4AAAA=")
+tile_set = ExtResource("6")
+
+[node name="GoalPost" parent="." instance=ExtResource("7")]
+position = Vector2(6080, 192)
+
+[node name="Ring" parent="." instance=ExtResource("8")]
+position = Vector2(500, 700)
+
+[node name="Ring2" parent="." instance=ExtResource("8")]
+position = Vector2(564, 700)
+
+[node name="Ring3" parent="." instance=ExtResource("8")]
+position = Vector2(628, 700)
